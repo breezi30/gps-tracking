@@ -1,0 +1,477 @@
+/* 全局样式 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+
+
+/* 响应式字体 */
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+p {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+/* 高对比度文本 */
+.device-info {
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+.device-item {
+    color: #333;
+}
+
+.device-item.active {
+    color: white;
+}
+
+/* 响应式字体大小 */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    h4 {
+        font-size: 1rem;
+    }
+    
+    p {
+        font-size: 0.95rem;
+    }
+}
+
+.container-fluid {
+    height: 100vh;
+    padding: 0;
+}
+
+.row {
+    height: 100vh;
+    margin: 0;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.device-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.device-item {
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.device-item:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.device-item.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.device-item h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+}
+
+.device-item p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* 主内容区样式 */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 控制面板样式 */
+.control-panel {
+    padding: 15px;
+    background-color: white;
+    border-bottom: 1px solid #dee2e6;
+    overflow: hidden;
+}
+
+.control-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.device-info {
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.3;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.device-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+}
+
+.device-info p {
+    margin: 0 0 3px 0;
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.date-range input {
+    padding: 6px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    min-height: 36px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 120px;
+}
+
+/* 触摸友好的按钮样式 */
+.btn {
+    min-height: 36px;
+    min-width: 48px;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: scale(0.98);
+    background-color: #0069d9;
+}
+
+/* 触摸友好的设备项 */
+.device-item {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.device-item:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.device-item:active {
+    transform: scale(0.98);
+    background-color: #e0e0e0;
+}
+
+.device-item.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* 地图容器样式 */
+.map-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        height: 100vh;
+    }
+    
+    .sidebar {
+        height: 25vh;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        overflow-y: auto;
+    }
+    
+    .main-content {
+        height: 75vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .control-panel {
+        flex-shrink: 0;
+        min-height: auto;
+        margin: 0;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    
+    .map-container {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 300px;
+        z-index: 1;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .controls {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: nowrap;
+        margin: 0;
+        padding: 0;
+        white-space: nowrap;
+    }
+    
+    .date-range {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .date-range input {
+        width: 100%;
+        margin-bottom: 5px;
+        margin: 0;
+        padding: 6px;
+    }
+}
+
+/* 横屏模式 */
+@media (max-width: 768px) and (orientation: landscape) {
+    .row {
+        flex-direction: row;
+        height: 100vh;
+    }
+    
+    .sidebar {
+        width: 30%;
+        height: 100vh;
+        border-right: 1px solid #dee2e6;
+        border-bottom: none;
+    }
+    
+    .main-content {
+        width: 70%;
+        height: 100vh;
+    }
+    
+    .control-panel {
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    
+    .controls {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    
+    .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* 竖屏模式优化 */
+@media (max-width: 768px) and (orientation: portrait) {
+    .row {
+        height: 100vh;
+    }
+    
+    .sidebar {
+        height: 15vh;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        overflow-y: auto;
+    }
+    
+    .main-content {
+        height: 85vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .control-panel {
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: auto;
+    }
+    
+    .map-container {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* 汉堡菜单样式 */
+#menuButton {
+    margin-bottom: 0;
+    margin-right: 8px;
+}
+
+.sidebar {
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80%;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(-100%);
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+    
+    .sidebar.sidebar-mobile-visible {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        width: 100%;
+    }
+}
+
+/* 针对小屏幕手机的额外优化 */
+@media (max-width: 480px) {
+    .sidebar {
+        height: 100vh;
+        width: 90%;
+    }
+    
+    .main-content {
+        height: 75vh;
+    }
+    
+    .device-item {
+        padding: 10px;
+    }
+    
+    .device-item h4 {
+        font-size: 14px;
+    }
+    
+    .device-item p {
+        font-size: 12px;
+    }
+    
+    .control-panel {
+        padding: 10px;
+    }
+    
+    .controls {
+        gap: 8px;
+    }
+    
+    .btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gps-tracking-test",
+  "version": "1.0.0",
+  "description": "GPS位置数据上传测试脚本",
+  "main": "test-upload.js",
+  "scripts": {
+    "test": "node test-upload.js",
+    "test:local": "cross-env SERVER_URL=http://localhost:3000 node test-upload.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cross-env": "^7.0.3"
+  },
+  "keywords": [
+    "gps",
+    "tracking",
+    "test"
+  ],
+  "author": "",
+  "license": "MIT"
+}
