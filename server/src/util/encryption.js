@@ -1,56 +1,39 @@
-/**
- * 加密工具
- */
-
 const crypto = require('crypto');
 const config = require('../config');
 
-class EncryptionUtil {
-  constructor() {
-    this.key = crypto.createHash('sha256').update(config.encryption.key).digest('base64').substr(0, 32);
-    this.iv = crypto.randomBytes(16);
-  }
-  
-  /**
-   * 加密数据
-   */
-  encrypt(data) {
-    try {
-      const cipher = crypto.createCipheriv(config.encryption.algorithm, this.key, this.iv);
-      let encrypted = cipher.update(JSON.stringify(data), 'utf8', 'base64');
-      encrypted += cipher.final('base64');
-      return {
-        iv: this.iv.toString('base64'),
-        data: encrypted
-      };
-    } catch (error) {
-      console.error('加密失败:', error);
-      throw error;
-    }
-  }
-  
-  /**
-   * 解密数据
-   */
-  decrypt(encryptedData) {
-    try {
-      const iv = Buffer.from(encryptedData.iv, 'base64');
-      const cipher = crypto.createDecipheriv(config.encryption.algorithm, this.key, iv);
-      let decrypted = cipher.update(encryptedData.data, 'base64', 'utf8');
-      decrypted += cipher.final('utf8');
-      return JSON.parse(decrypted);
-    } catch (error) {
-      console.error('解密失败:', error);
-      throw error;
-    }
-  }
-  
-  /**
-   * 生成随机密钥
-   */
-  generateKey() {
-    return crypto.randomBytes(32).toString('base64');
-  }
-}
+// 使用环境变量中的加密密钥，确保密钥安全
+const ENCRYPTION_KEY = config.ENCRYPTION_KEY || crypto.randomBytes(32).toString('hex');
+const IV_LENGTH = 16; // 16 bytes for AES-256
 
-module.exports = new EncryptionUtil();
+/**
+ * 加密数据
+ * @param {string} text - 要加密的文本
+ * @returns {string} 加密后的文本
+ */
+const encrypt = (text) => {
+  const iv = crypto.randomBytes(IV_LENGTH);
+  const cipher = crypto.createCipheriv('aes-256-cbc', Buffer.from(ENCRYPTION_KEY), iv);
+  let encrypted = cipher.update(text);
+  encrypted = Buffer.concat([encrypted, cipher.final()]);
+  return iv.toString('hex') + ':' + encrypted.toString('hex');
+};
+
+/**
+ * 解密数据
+ * @param {string} text - 要解密的文本
+ * @returns {string} 解密后的文本
+ */
+const decrypt = (text) => {
+  const textParts = text.split(':');
+  const iv = Buffer.from(textParts.shift(), 'hex');
+  const encryptedText = Buffer.from(textParts.join(':'), 'hex');
+  const decipher = crypto.createDecipheriv('aes-256-cbc', Buffer.from(ENCRYPTION_KEY), iv);
+  let decrypted = decipher.update(encryptedText);
+  decrypted = Buffer.concat([decrypted, decipher.final()]);
+  return decrypted.toString();
+};
+
+module.exports = {
+  encrypt,
+  decrypt
+};

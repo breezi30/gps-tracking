@@ -28,7 +28,7 @@
         tools:targetApi="31">
         
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -37,13 +37,13 @@
         </activity>
         
         <activity
-            android:name=".SettingsActivity"
+            android:name=".ui.SettingsActivity"
             android:exported="false" />
 
         
         <!-- 后台定位服务 -->
         <service
-            android:name=".LocationService"
+            android:name=".service.LocationService"
             android:exported="false"
             android:foregroundServiceType="location" />
 

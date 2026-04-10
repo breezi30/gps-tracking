@@ -1,28 +1,27 @@
-/**
- * 设备模型
- */
-
 const mongoose = require('mongoose');
 
 const deviceSchema = new mongoose.Schema({
   deviceId: {
     type: String,
     required: true,
-    unique: true,
-    index: true
+    unique: true
   },
-  deviceName: {
+  name: {
     type: String,
     default: 'Unknown Device'
   },
-  status: {
-    type: String,
-    enum: ['active', 'inactive', 'offline'],
-    default: 'active'
+  lastLocation: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Location'
   },
-  lastSeen: {
+  lastOnline: {
     type: Date,
     default: Date.now
+  },
+  status: {
+    type: String,
+    enum: ['online', 'offline'],
+    default: 'offline'
   },
   createdAt: {
     type: Date,
@@ -34,10 +33,12 @@ const deviceSchema = new mongoose.Schema({
   }
 });
 
-// 自动更新 updatedAt 字段
+// 自动更新updatedAt字段
 deviceSchema.pre('save', function(next) {
   this.updatedAt = new Date();
   next();
 });
 
-module.exports = mongoose.model('Device', deviceSchema);
+const Device = mongoose.model('Device', deviceSchema);
+
+module.exports = Device;

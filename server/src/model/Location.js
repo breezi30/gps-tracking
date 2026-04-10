@@ -1,7 +1,3 @@
-/**
- * 位置模型
- */
-
 const mongoose = require('mongoose');
 
 const locationSchema = new mongoose.Schema({
@@ -12,22 +8,13 @@ const locationSchema = new mongoose.Schema({
   },
   latitude: {
     type: Number,
-    required: true,
-    min: -90,
-    max: 90
+    required: true
   },
   longitude: {
     type: Number,
-    required: true,
-    min: -180,
-    max: 180
+    required: true
   },
-  timestamp: {
-    type: Date,
-    required: true,
-    index: true
-  },
-  accuracy: {
+  altitude: {
     type: Number,
     default: 0
   },
@@ -35,9 +22,14 @@ const locationSchema = new mongoose.Schema({
     type: Number,
     default: 0
   },
-  altitude: {
+  accuracy: {
     type: Number,
     default: 0
+  },
+  timestamp: {
+    type: Date,
+    required: true,
+    default: Date.now
   },
   createdAt: {
     type: Date,
@@ -45,7 +37,9 @@ const locationSchema = new mongoose.Schema({
   }
 });
 
-// 为常用查询创建索引
+// 创建索引，提高查询性能
 locationSchema.index({ deviceId: 1, timestamp: -1 });
 
-module.exports = mongoose.model('Location', locationSchema);
+const Location = mongoose.model('Location', locationSchema);
+
+module.exports = Location;

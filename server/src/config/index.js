@@ -1,43 +1,22 @@
-/**
- * 服务器配置文件
- */
+const dotenv = require('dotenv');
 
-require('dotenv').config();
+// 加载环境变量
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
 
-module.exports = {
+const config = {
   // 服务器配置
-  server: {
-    port: process.env.PORT || 3000,
-    host: process.env.HOST || '0.0.0.0'
-  },
+  PORT: process.env.PORT || 3000,
   
-  // MongoDB 配置
-  mongodb: {
-    uri: process.env.MONGODB_URI || 'mongodb://localhost:27017/gps-tracking'
-  },
+  // MongoDB配置
+  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/gps-tracking',
   
   // 加密配置
-  encryption: {
-    key: process.env.ENCRYPTION_KEY || 'GPS1234567890ABC',
-    algorithm: 'aes-256-cbc'
-  },
-  
-  // 上传配置
-  upload: {
-    batchSize: 10,
-    maxQueueSize: 100,
-    retryCount: 3,
-    retryDelay: 5000
-  },
+  ENCRYPTION_KEY: process.env.ENCRYPTION_KEY || 'your-secret-key',
   
   // 日志配置
-  logger: {
-    level: process.env.LOG_LEVEL || 'info'
-  },
-  
-  // 限流配置
-  rateLimit: {
-    windowMs: 15 * 60 * 1000, // 15分钟
-    max: 100 // 每IP限制100个请求
-  }
+  LOG_LEVEL: process.env.LOG_LEVEL || 'info'
 };
+
+module.exports = config;

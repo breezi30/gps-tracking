@@ -1,69 +1,65 @@
-/**
- * 主服务器文件
- */
-
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+const dotenv = require('dotenv');
 const rateLimit = require('express-rate-limit');
-const config = require('./src/config');
-const locationApi = require('./src/api/location');
+const mongoose = require('mongoose');
 
+// 加载配置
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
+
+// 导入路由
+const locationRoutes = require('./src/api/location');
+
+// 创建Express应用
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 // 中间件
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-// 限流
+// 健康检查
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: '服务运行正常',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// 限流保护
 const limiter = rateLimit({
-  windowMs: config.rateLimit.windowMs,
-  max: config.rateLimit.max,
+  windowMs: 15 * 60 * 1000, // 15分钟
+  max: 100, // 每个IP限制100个请求
   message: {
+    success: false,
     message: '请求过于频繁，请稍后再试'
   }
 });
 app.use(limiter);
 
-// 静态文件服务
-app.use(express.static('public'));
+// 路由
+// 暂时注释掉路由，先测试健康检查接口
+// app.use('/api/locations', locationRoutes);
 
-// API 路由
-app.use('/api/locations', locationApi);
-
-// 健康检查
-app.get('/health', (req, res) => {
-  res.status(200).json({
-    message: '服务运行正常'
-  });
+// 启动服务器
+app.listen(PORT, () => {
+  console.log(`服务器运行在 http://localhost:${PORT}`);
 });
 
-// 404 处理
-app.use((req, res) => {
-  res.status(404).json({
-    message: '接口不存在'
-  });
+// 连接MongoDB
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/gps-tracking', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+})
+.then(() => {
+  console.log('MongoDB连接成功');
+})
+.catch(err => {
+  console.error('MongoDB连接失败:', err);
+  // 不退出进程，继续运行服务器
 });
 
-// 错误处理
-app.use((err, req, res, next) => {
-  console.error('服务器错误:', err);
-  res.status(500).json({
-    message: '服务器内部错误'
-  });
-});
-
-// 连接 MongoDB
-mongoose.connect(config.mongodb.uri)
-  .then(() => {
-    console.log('MongoDB 连接成功');
-    // 启动服务器
-    app.listen(config.server.port, config.server.host, () => {
-      console.log(`服务器运行在 http://${config.server.host}:${config.server.port}`);
-    });
-  })
-  .catch(err => {
-    console.error('MongoDB 连接失败:', err);
-    process.exit(1);
-  });
+module.exports = app;
